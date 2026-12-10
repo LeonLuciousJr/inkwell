@@ -9,7 +9,7 @@ test("a new user can register and publish a post", async ({ page, request }) => 
   await page.getByLabel("Password").fill(password);
   await page.getByRole("button", { name: "Log In" }).click();
   await expect(page).toHaveURL("http://127.0.0.1:5173/");
-  await page.getByRole("link", { name: "Write" }).click();
+  await page.getByRole("link", { name: "Write", exact: true }).click();
   const title = `E2E post ${Date.now()}`;
   await page.getByLabel("Title").fill(title);
   await page.getByLabel("Body").fill("End to end post body");
