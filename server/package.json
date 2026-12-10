@@ -20,5 +20,8 @@
     "prisma": "^7.10.1"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }
