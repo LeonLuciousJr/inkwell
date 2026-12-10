@@ -23,7 +23,8 @@ export const AuthService = {
       throw new EmailAlreadyRegisteredError();
     }
     const tokens = TokenService.issueTokens(user);
-    return { user, ...tokens };
+    const { passwordHash: _passwordHash, ...publicUser } = user;
+    return { user: publicUser, ...tokens };
   },
   async login({ email, password }) {
     const user = await UserRepository.findByEmail(email);
@@ -31,7 +32,8 @@ export const AuthService = {
     const matches = await bcrypt.compare(password, user.passwordHash);
     if (!matches) throw new InvalidCredentialsError();
     const tokens = TokenService.issueTokens(user);
-    return { user, ...tokens };
+    const { passwordHash: _passwordHash, ...publicUser } = user;
+    return { user: publicUser, ...tokens };
   },
 };
 export { EmailAlreadyRegisteredError, WeakPasswordError, InvalidCredentialsError, ValidationError };
