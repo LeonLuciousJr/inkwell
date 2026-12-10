@@ -11,4 +11,6 @@ Record release changes in the changelog and create annotated tags only after req
 
 ## CI enforcement (Lecture 20)
 
-The intended `main` branch protection requires a pull request, an up-to-date branch, and successful `dependency-audit`, `server-tests`, `client-tests`, `e2e-tests`, and `docker-build` checks. The rule should apply to administrators as well. **Activation has not yet been independently verified.** The GHCR publication job remains a separate required Workshop 20 verification; do not claim publication until its run succeeds.
+`main` is protected and requires successful `dependency-audit`, `server-tests`, `client-tests`, `e2e-tests`, and `docker-build` checks; GitHub reports the checks apply to everyone. The repository owner configured pull requests with zero required approvals, up-to-date branches, and administrator bypass prevention. The public API does not expose those detailed settings without authentication.
+
+The deployment-artifact job runs after the pipeline succeeds on `main` and publishes a commit-tagged server image to GHCR. The Workshop 20 rerun succeeded for commit `8ef2c42`.
