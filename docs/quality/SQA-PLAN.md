@@ -8,7 +8,7 @@
 - Record actual findings in [reviews](../reviews/).
 
 ## Testing
-- Unit tests for services and repositories (Jest): planned for Lecture 12.
+- Unit tests for services (Jest): active as of Lecture 12; repository integration tests remain future work.
 - Integration tests for routes (Supertest): planned for Lecture 13.
 - End-to-end tests (Playwright): planned for Lecture 14.
 
