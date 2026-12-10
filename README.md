@@ -44,3 +44,7 @@ Lecture 16 requires `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` in `server/
 ### Local database verification notes
 
 If port 5432 is already occupied, choose an unused port for the separate Docker PostgreSQL container and use that port in both database URLs. For the isolated test suite, load both ignored files explicitly: `node --env-file=.env --env-file=.env.test --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand` from `server/`. `TEST_DATABASE_URL` must name local `inkwell_test`, and `DATABASE_URL` must identify a different database. The test suite deletes rows from the test database; never point it at data you need to preserve.
+
+## Docker Compose (Lecture 18)
+
+Create a root `.env` with independently generated hex values for `POSTGRES_PASSWORD`, `ACCESS_TOKEN_SECRET`, and `REFRESH_TOKEN_SECRET`; never commit it. Run `docker compose up --build -d`, then check `http://localhost:3000/api/health` and register a user to exercise PostgreSQL. PostgreSQL is exposed on localhost port 5433, separate from the existing 55432 instance, and the named Compose volume persists the data. `docker compose down` preserves that volume; do not add `-v` unless intentionally deleting its data.
