@@ -26,3 +26,9 @@ Observed at Lecture 6: starting `node src/index.js` failed with `ERR_MODULE_NOT_
 ## Lecture 8 PostgreSQL setup
 
 Use Node 24 for the installed Prisma 7 and client tooling. Install and start Docker, then start a new PostgreSQL 16 instance using the Lecture 8 handout, taking care not to replace an existing container or database. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to the local database connection string. From `server/`, run `npm install`, `npx prisma migrate deploy`, `npx prisma generate`, and `npm run dev`. The initial migration was generated from the schema without a database; applying it and verifying persistence are pending a running PostgreSQL instance. Never commit `.env`.
+
+## Tests (Lectures 13–14)
+
+Use Node 24. Server unit tests: `cd server && npm test -- --runInBand src/services/__tests__`. Integration tests delete all test tables: configure `TEST_DATABASE_URL` for a dedicated local database named `inkwell_test`, distinct from `DATABASE_URL`, apply migrations to that database, then run `npm test -- --runInBand`. The test guard rejects missing, remote, and non-test database URLs. Never point these tests at development data.
+
+Client component tests: `cd client && npx vitest run`. Browser tests: install the root dependencies and Playwright browsers, start a server connected to an isolated test database and the client dev server, then run `npx playwright test` at the project root. These tests create users and posts; never run them against a development or production server.
