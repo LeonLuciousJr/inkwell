@@ -1,5 +1,11 @@
 # Inkwell
 
+## Getting started
+
+Use Node 24 and a running PostgreSQL 16 instance. From a fresh clone, run `npm ci` in the project root, `server/`, and `client/`. Create separate development and test databases; never reuse a database containing data you need to preserve for tests. Copy `server/.env.example` to `server/.env`, set its development `DATABASE_URL`, and generate two distinct random token secrets with `openssl rand -hex 32` (run twice). Create an ignored `server/.env.test` with `TEST_DATABASE_URL` pointing to the separate local database named `inkwell_test`; the secrets must also be available when testing. Do not commit environment files or secrets.
+
+From `server/`, run `npx prisma migrate deploy` and `npx prisma generate`. Apply migrations separately to the test database by explicitly setting `DATABASE_URL` to its URL for that command. Start the server with `npm run dev`, then start the client with `npm run dev` from `client/`. Use an unused port if 5432 is occupied; update the URLs to match. See the test section below before running destructive test fixtures.
+
 ## Definition of Done
 
 A backlog item is Done when:
@@ -17,7 +23,7 @@ See docs/BACKLOG.md for the current product backlog.
 
 ## Lecture 6 setup and verification
 
-From `server/`, run `npm install` to install Express, jsonwebtoken, bcrypt, and dotenv. Start the server with `npm run dev`. Token secrets can be supplied through `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET`; the walkthrough uses development-only defaults when they are absent. Do not use these defaults in production or commit a `.env` file.
+From `server/`, run `npm install` to install Express, jsonwebtoken, bcrypt, and dotenv. Start the server with `npm run dev`. Set `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` to different long random values; never commit a `.env` file.
 
 Lecture 6's repositories import `server/src/db/client.js`, which is intentionally absent at this stage. The server cannot start, so its health, version, registration, login, and post endpoints cannot respond yet. The Lecture 7 walkthrough introduces a temporary in-memory database module; Lecture 8 replaces it with PostgreSQL and Prisma. After the appropriate later workshop supplies that module, rerun the Lecture 6 registration, duplicate registration, post creation, and paginated feed curl checks. The Lecture 6 editor also does not supply the `authorId` expected by the post route; the Lecture 7 handout notes that it must be supplied manually for now.
 
@@ -25,7 +31,7 @@ Observed at Lecture 6: starting `node src/index.js` failed with `ERR_MODULE_NOT_
 
 ## Lecture 8 PostgreSQL setup
 
-Use Node 24 for the installed Prisma 7 and client tooling. Install and start Docker, then start a new PostgreSQL 16 instance using the Lecture 8 handout, taking care not to replace an existing container or database. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to the local database connection string. From `server/`, run `npm install`, `npx prisma migrate deploy`, `npx prisma generate`, and `npm run dev`. The initial migration was generated from the schema without a database; applying it and verifying persistence are pending a running PostgreSQL instance. Never commit `.env`.
+Use Node 24 for the installed Prisma 7 and client tooling. Install and start Docker, then start a new PostgreSQL 16 instance using the Lecture 8 handout, taking care not to replace an existing container or database. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to the local database connection string. From `server/`, run `npm install`, `npx prisma migrate deploy`, `npx prisma generate`, and `npm run dev`. Apply all committed migrations to your own database before starting the server. Never commit `.env`.
 
 ## Tests (Lectures 13–14)
 
