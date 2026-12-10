@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt";
+import { logger } from "../lib/logger.js";
 import { UserRepository } from "../repositories/user.repository.js";
 import { assertNonEmpty, ValidationError } from "../utils/validation.js";
 import { TokenService } from "./token.service.js";
@@ -29,9 +30,9 @@ export const AuthService = {
   },
   async login({ email, password }) {
     const user = await UserRepository.findByEmail(email);
-    if (!user) throw new InvalidCredentialsError();
+    if (!user) { logger.warn({ event: "auth.login.failed", email }, "Failed login attempt"); throw new InvalidCredentialsError(); }
     const matches = await bcrypt.compare(password, user.passwordHash);
-    if (!matches) throw new InvalidCredentialsError();
+    if (!matches) { logger.warn({ event: "auth.login.failed", email }, "Failed login attempt"); throw new InvalidCredentialsError(); }
     const tokens = TokenService.issueTokens(user);
     const { passwordHash: _passwordHash, ...publicUser } = user;
     return { user: publicUser, ...tokens };

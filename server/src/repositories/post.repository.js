@@ -1,6 +1,8 @@
 import { toPublicUser } from "../dto/user.dto.js";
 import { prisma } from "../db/client.js";
 export const PostRepository = {
+  findById(id) { return prisma.post.findUnique({ where: { id } }); },
+  deleteById(id) { return prisma.post.delete({ where: { id } }); },
   create({ authorId, title, body, status, publishedAt }) { return prisma.post.create({ data: { authorId, title, body, status, publishedAt } }); },
   createWithTags({ authorId, title, body, status, publishedAt, tagNames = [] }) {
     return prisma.post.create({ data: { authorId, title, body, status, publishedAt, tags: { create: tagNames.map((name) => ({ tag: { connectOrCreate: { where: { name }, create: { name } } } })) } }, include: { tags: { include: { tag: true } } } });

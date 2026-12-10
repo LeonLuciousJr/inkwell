@@ -4,6 +4,8 @@ import { SubstringSearchStrategy } from "./search/substring-search.strategy.js";
 import { EventBus } from "../events/event-bus.js";
 const searchStrategy = SubstringSearchStrategy;
 export const PostService = {
+  async getById(id) { return PostRepository.findById(id); },
+  async delete(id) { return PostRepository.deleteById(id); },
   async publish({ authorId, title, body, tagNames = [] }) {
     assertNonEmpty(title, "title", "MISSING_TITLE");
     assertNonEmpty(body, "body", "MISSING_BODY");

@@ -1,3 +1,4 @@
+import { errorHandler } from "./middleware/error-handler.js";
 // Assemble middleware and mount routes in accordance with ADR-001.
 import express from "express";
 import healthRoutes from "./routes/health.routes.js";
@@ -12,7 +13,4 @@ app.use("/api", healthRoutes);
 app.use("/api", authRoutes);
 app.use("/api", postRoutes);
 app.get("/api/stats", (req, res) => res.status(200).json({ totalPostsPublished: getPublishedCount() }));
-app.use((err, req, res, next) => {
-  console.error(err);
-  res.status(err.status || 500).json({ error: { code: err.code || "INTERNAL_ERROR", message: err.message } });
-});
+app.use(errorHandler);
