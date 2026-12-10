@@ -3,8 +3,8 @@ import { PostService } from "../services/post.service.js";
 const router = Router();
 router.post("/posts", async (req, res) => {
   try {
-    const { authorId, title, body } = req.body;
-    const post = await PostService.publish({ authorId, title, body });
+    const { authorId, title, body, tagNames } = req.body;
+    const post = await PostService.publish({ authorId, title, body, tagNames });
     res.status(201).json(post);
   } catch (err) {
     res.status(400).json({ error: { code: err.code || "VALIDATION_ERROR", message: err.message } });
@@ -13,7 +13,9 @@ router.post("/posts", async (req, res) => {
 router.get("/posts", async (req, res, next) => {
   try {
     const page = Number(req.query.page) || 1;
-    const result = await PostService.listPublished({ page });
+    const result = req.query.search
+      ? await PostService.search({ query: req.query.search, page })
+      : await PostService.listPublished({ page });
     res.status(200).json(result);
   } catch (err) { next(err); }
 });

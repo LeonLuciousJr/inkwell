@@ -17,3 +17,6 @@ Definition of Done: see README.md
 US-08 justification: I estimated 3 story points because password reset requires additional authentication logic but is smaller than the full login system.
 
 US-09 justification: I estimated 3 story points because editing a post requires updating existing post data and checking that the author has permission to make changes.
+
+| US-10 | As an author, I want to tag my post with one or more topics, so that readers can discover it by subject. | Medium | 3 | Backlog | Workshop 9 (US-08 already assigned) |
+| US-11 | As a reader, I want to search posts by keyword or tag, so that I can find content relevant to me. | Medium | 3 | Backlog | Workshop 9 (US-09 already assigned) |
