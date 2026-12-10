@@ -14,3 +14,11 @@ A backlog item is Done when:
 Inkwell follows an incremental process: one lecture, one increment.
 
 See docs/BACKLOG.md for the current product backlog.
+
+## Lecture 6 setup and verification
+
+From `server/`, run `npm install` to install Express, jsonwebtoken, bcrypt, and dotenv. Start the server with `npm run dev`. Token secrets can be supplied through `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET`; the walkthrough uses development-only defaults when they are absent. Do not use these defaults in production or commit a `.env` file.
+
+Lecture 6's repositories import `server/src/db/client.js`, which is intentionally absent at this stage. The server cannot start, so its health, version, registration, login, and post endpoints cannot respond yet. The Lecture 7 walkthrough introduces a temporary in-memory database module; Lecture 8 replaces it with PostgreSQL and Prisma. After the appropriate later workshop supplies that module, rerun the Lecture 6 registration, duplicate registration, post creation, and paginated feed curl checks. The Lecture 6 editor also does not supply the `authorId` expected by the post route; the Lecture 7 handout notes that it must be supplied manually for now.
+
+Observed at Lecture 6: starting `node src/index.js` failed with `ERR_MODULE_NOT_FOUND` for `server/src/db/client.js`. Both registration attempts, post creation, and the paginated feed curl check each failed to connect to port 4000 because the server had not started. No response bodies or successful database operations were observed.
