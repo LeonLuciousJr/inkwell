@@ -24,3 +24,14 @@ Errors:
 ## GET /api/posts?page=n
 
 Success: `200 { posts: PostPublic[], page: number, hasMore: boolean }`
+
+## POST /api/posts/:id/comments
+
+Request: `{ body: string }` for the post identified by `id` (authenticated reader).
+
+Success: `201 { comment: CommentPublic }`
+
+Errors:
+- `400 VALIDATION_ERROR` — "Comment body is required."
+- `401 UNAUTHENTICATED` — "Authentication required."
+- `404 POST_NOT_FOUND` — "Post not found."
