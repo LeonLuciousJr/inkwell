@@ -20,3 +20,5 @@ The student/team implementing Inkwell owns adherence to this plan.
 
 ## Metrics snapshot
 At the start of Lecture 11, after the Lecture 10 commit: 14 commits (`git rev-list --count HEAD`), 3 logged defects, and 4 backlog items marked Requirements Defined or later. The Lecture 11 commit itself is not included in this snapshot.
+
+Lecture 13 adds Supertest integration and React Testing Library component tests. Database integration execution is pending an isolated test database; component verification is reported separately.
