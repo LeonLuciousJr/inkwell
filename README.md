@@ -34,3 +34,7 @@ Use Node 24. Server unit tests: `cd server && npm test -- --runInBand src/servic
 Client component tests: `cd client && npx vitest run`. Browser tests: install the root dependencies and Playwright browsers, start a server connected to an isolated test database and the client dev server, then run `npx playwright test` at the project root. These tests create users and posts; never run them against a development or production server.
 
 Lecture 16 requires `ACCESS_TOKEN_SECRET` and `REFRESH_TOKEN_SECRET` in `server/.env`; generate two different long random values locally (for example `openssl rand -hex 32` twice). Never commit either value. For isolated integration tests, supply both secrets and `TEST_DATABASE_URL`; keep `DATABASE_URL` distinct. The placeholders in `.env.example` are not valid secrets.
+
+### Local database verification notes
+
+If port 5432 is already occupied, choose an unused port for the separate Docker PostgreSQL container and use that port in both database URLs. For the isolated test suite, load both ignored files explicitly: `node --env-file=.env --env-file=.env.test --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand` from `server/`. `TEST_DATABASE_URL` must name local `inkwell_test`, and `DATABASE_URL` must identify a different database. The test suite deletes rows from the test database; never point it at data you need to preserve.
